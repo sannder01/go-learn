@@ -4,9 +4,7 @@ import "fmt"
 
 const MaxLoanDays = 30
 
-// validateLoanPeriod возвращает ДВА значения: верно ли (bool) и пояснение (string)
 func validateLoanPeriod(days int) (bool, string) {
-	// switch без условия — это как цепочка if / else if
 	switch {
 	case days < 0:
 		return false, "a loan period cannot be negative"
@@ -20,8 +18,6 @@ func validateLoanPeriod(days int) (bool, string) {
 }
 
 func report(days int) {
-	// if с инициализацией: сначала получаем ok и reason, потом проверяем ok.
-	// Эти переменные живут только внутри этого if / else.
 	if ok, reason := validateLoanPeriod(days); ok {
 		fmt.Printf("%2d days: VALID\n", days)
 	} else {
@@ -30,6 +26,7 @@ func report(days int) {
 }
 
 func main() {
+	// _типо пустое место
 	for _, d := range []int{14, 1, 30, 0, -5, 45} {
 		report(d)
 	}
